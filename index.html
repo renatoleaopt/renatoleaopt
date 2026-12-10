@@ -4,7 +4,7 @@
 <!-- 
   ======================================================================
   RENATO LEÃO — PRIVATE ADVISORY & LUXURY REAL ESTATE
-  VERSÃO: 2.1.0 (INTEGRAÇÃO DE ARCHIVE & SUBSCRIÇÃO NEWSLETTER)
+  VERSÃO: 2.1.1 (CORRECÇÃO DE POSICIONAMENTO DE ÂNCORAS & DEEP LINKS)
   DATA: 2026-12-10
   AMBIENTE: Vercel Production / Domínio: https://renatoleao.pt
   ======================================================================
@@ -499,7 +499,6 @@
   }
 
   /* Territórios Prime */
-  .areas{ content-visibility:auto; }
   .areas__head{ max-width:64ch; margin-bottom:56px; display:flex; flex-direction:column; gap:16px; }
   .areas__title{ font-size:clamp(1.85rem, 3.4vw + 0.5rem, 2.75rem); }
   .areas__grid{
@@ -968,7 +967,6 @@
   .about__socials svg{ width:16px; height:16px; }
 
   /* Secção de Processo */
-  .process{ content-visibility:auto; }
   .process__title{ font-size:clamp(1.85rem, 3.4vw + 0.5rem, 2.75rem); margin-bottom:52px; max-width:44ch; }
   .process__grid{
     display:grid;
@@ -981,7 +979,7 @@
   .step__text{ font-size:14.5px; color:var(--tinta-70); line-height:1.65; }
 
   /* Contacto e Formulário Fiduciário */
-  .contact{ text-align:left; content-visibility:auto; }
+  .contact{ text-align:left; }
   .contact__inner{ display:grid; grid-template-columns:1fr; gap:56px; }
   @media(min-width:960px){ .contact__inner{ grid-template-columns:1fr 1fr; gap:72px; align-items:start; } }
   .contact__title{ font-size:clamp(2rem, 3.8vw + 0.5rem, 3.25rem); max-width:18ch; }
@@ -1080,7 +1078,6 @@
     border-top:1px solid var(--ardosia-line);
     padding:64px 0 calc(94px + env(safe-area-inset-bottom, 0px));
     position:relative;
-    content-visibility:auto;
   }
   @media(min-width:768px){ .footer{ padding:88px 0 44px; } }
   .footer__grid{
@@ -2127,9 +2124,7 @@
       var target = document.querySelector(hash);
       if(target){
         setActiveNav(hash);
-        var navOffset = 84;
-        var targetTop = target.getBoundingClientRect().top + window.pageYOffset - navOffset;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: smooth ? 'smooth' : 'auto' });
+        target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
       }
     }
 
@@ -2201,12 +2196,16 @@
 
     var initialTarget = resolveTargetHash();
     if(initialTarget){
+      if('scrollRestoration' in history){
+        history.scrollRestoration = 'manual';
+      }
       setActiveNav(initialTarget);
-      // Posiciona imediatamente e recalcula após fontes e layout estarem estáveis
-      setTimeout(function(){ handleInitialOrChangedHash(false); }, 80);
+      // Posiciona imediatamente e reafirma após carregamento completo das fontes
+      requestAnimationFrame(function(){ handleInitialOrChangedHash(false); });
+      setTimeout(function(){ handleInitialOrChangedHash(false); }, 150);
       window.addEventListener('load', function(){
         handleInitialOrChangedHash(false);
-        setTimeout(function(){ handleInitialOrChangedHash(false); }, 180);
+        setTimeout(function(){ handleInitialOrChangedHash(false); }, 250);
       });
     }
 
