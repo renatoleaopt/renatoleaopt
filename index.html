@@ -1160,7 +1160,7 @@
 <!-- ================= NAVEGAÇÃO EXECUTIVA ================= -->
 <nav class="nav" id="top">
   <div class="nav__inner">
-    <a href="#top" class="nav__brand" aria-label="Renato Leão · Private Advisory">
+    <a href="#top" class="nav__brand js-top-link" aria-label="Renato Leão · Private Advisory">
       <span class="nav__name">Renato Leão</span>
       <span class="nav__badge">PRIVATE</span>
     </a>
@@ -2100,15 +2100,62 @@
     var mobileDrawer = document.getElementById('mobileDrawer');
     var allNavLinks = document.querySelectorAll('.nav__links a[href^="#"], .nav__mobile-drawer a[href^="#"]');
 
+    function closeMobileMenu(){
+      if(mobileDrawer) mobileDrawer.classList.remove('is-open');
+      if(mobileBtn){
+        mobileBtn.classList.remove('is-active');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
     function setActiveNav(hash){
       allNavLinks.forEach(function(link){
         link.classList.toggle('is-active', hash && link.getAttribute('href') === hash);
       });
     }
 
-    allNavLinks.forEach(function(link){
-      link.addEventListener('click', function(){
-        setActiveNav(link.getAttribute('href'));
+    function navigateToHash(hash, smooth){
+      if(!hash || hash === '#top'){
+        setActiveNav('');
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        if(history.replaceState){
+          history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+        }
+        return;
+      }
+
+      var target = document.querySelector(hash);
+      if(target){
+        setActiveNav(hash);
+        var navOffset = 84;
+        var targetTop = target.getBoundingClientRect().top + window.pageYOffset - navOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+
+    // Garante que o clique na marca (#top) sobe sempre ao topo da página
+    document.querySelectorAll('.js-top-link, a[href="#top"]').forEach(function(topEl){
+      topEl.addEventListener('click', function(e){
+        e.preventDefault();
+        closeMobileMenu();
+        navigateToHash('#top', true);
+      });
+    });
+
+    // Navegação por âncoras internas com atualização de URL para partilha direta
+    document.querySelectorAll('a[href^="#"]:not([href="#top"]):not([href="#"])').forEach(function(anchor){
+      anchor.addEventListener('click', function(e){
+        var hash = anchor.getAttribute('href');
+        if(hash && document.querySelector(hash)){
+          e.preventDefault();
+          closeMobileMenu();
+          if(history.pushState){
+            history.pushState(null, '', hash);
+          } else {
+            window.location.hash = hash;
+          }
+          navigateToHash(hash, true);
+        }
       });
     });
 
@@ -2121,16 +2168,51 @@
 
       document.querySelectorAll('.js-nav-item').forEach(function(item){
         item.addEventListener('click', function(){
-          mobileDrawer.classList.remove('is-open');
-          mobileBtn.classList.remove('is-active');
-          mobileBtn.setAttribute('aria-expanded', 'false');
+          closeMobileMenu();
         });
       });
+    }
+
+    // Suporte para links partilhados diretamente com âncora, caminho limpo (/newsletter) ou query (?sec=newsletter)
+    function resolveTargetHash(){
+      if(window.location.hash) return window.location.hash;
+      var params = new URLSearchParams(window.location.search);
+      var secParam = params.get('sec') || params.get('tab');
+      if(secParam && document.getElementById(secParam)){
+        return '#' + secParam;
+      }
+      var cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if(cleanPath && document.getElementById(cleanPath)){
+        return '#' + cleanPath;
+      }
+      return '';
+    }
+
+    function handleInitialOrChangedHash(smooth){
+      var targetHash = resolveTargetHash();
+      if(targetHash){
+        navigateToHash(targetHash, smooth);
+      }
+    }
+
+    window.addEventListener('hashchange', function(){
+      handleInitialOrChangedHash(true);
+    });
+
+    var initialTarget = resolveTargetHash();
+    if(initialTarget){
+      setTimeout(function(){
+        handleInitialOrChangedHash(false);
+      }, 60);
     }
 
     // Actualiza o realce do menu conforme a secção visível ao fazer scroll
     var trackedSections = document.querySelectorAll('main section[id]');
     function updateActiveSectionOnScroll(){
+      if(window.scrollY < 120){
+        setActiveNav('');
+        return;
+      }
       var scrollPos = window.scrollY + 140;
       var currentHash = '';
       trackedSections.forEach(function(sec){
@@ -2141,7 +2223,9 @@
       setActiveNav(currentHash);
     }
     window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
-    updateActiveSectionOnScroll();
+    if(!initialTarget){
+      updateActiveSectionOnScroll();
+    }
 
     // Scroll reveal com fallback para utilizadores com preferências de movimento reduzido
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
