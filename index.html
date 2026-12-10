@@ -2181,7 +2181,7 @@
       if(secParam && document.getElementById(secParam)){
         return '#' + secParam;
       }
-      var cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      var cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
       if(cleanPath && document.getElementById(cleanPath)){
         return '#' + cleanPath;
       }
@@ -2201,9 +2201,13 @@
 
     var initialTarget = resolveTargetHash();
     if(initialTarget){
-      setTimeout(function(){
+      setActiveNav(initialTarget);
+      // Posiciona imediatamente e recalcula após fontes e layout estarem estáveis
+      setTimeout(function(){ handleInitialOrChangedHash(false); }, 80);
+      window.addEventListener('load', function(){
         handleInitialOrChangedHash(false);
-      }, 60);
+        setTimeout(function(){ handleInitialOrChangedHash(false); }, 180);
+      });
     }
 
     // Actualiza o realce do menu conforme a secção visível ao fazer scroll
