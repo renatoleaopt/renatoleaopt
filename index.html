@@ -4,8 +4,8 @@
 <!-- 
   ======================================================================
   RENATO LEÃO — PRIVATE ADVISORY & LUXURY REAL ESTATE
-  VERSÃO: 2.0.0 (PRIME OPTIMISED & AUDITED ARCHITECTURE)
-  DATA: 2026-10-18
+  VERSÃO: 2.1.0 (INTEGRAÇÃO DE ARCHIVE & SUBSCRIÇÃO NEWSLETTER)
+  DATA: 2026-12-10
   AMBIENTE: Vercel Production / Domínio: https://renatoleao.pt
   ======================================================================
 -->
@@ -17,8 +17,8 @@
 <meta name="format-detection" content="telephone=no">
 
 <title>Renato Leão · Private Advisory — Imobiliário Prime no Porto &amp; Norte</title>
-<meta name="description" content="Private Advisory fiduciário em imobiliário de luxo no Porto, Foz do Douro e Costa Atlântica. Mandatos de aquisição seletiva e colocação estratégica off-market.">
-<meta name="keywords" content="luxury real estate porto, imobiliario luxo porto, foz do douro properties, off market porto real estate, costa oceanica gaia, renato leao private advisory">
+<meta name="description" content="Private Advisory fiduciário em imobiliário de luxo no Porto, Foz do Douro e Costa Atlântica. Mandatos de aquisição seletiva, colocação estratégica off-market e Private Briefings.">
+<meta name="keywords" content="luxury real estate porto, imobiliario luxo porto, foz do douro properties, off market porto real estate, costa oceanica gaia, renato leao private advisory, newsletter imobiliario luxo porto">
 <meta name="author" content="Renato Leão · Private Advisory">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
@@ -33,7 +33,7 @@
 <meta property="og:site_name" content="Renato Leão · Private Advisory">
 <meta property="og:url" content="https://renatoleao.pt/">
 <meta property="og:title" content="Renato Leão · Private Advisory — Imobiliário Prime no Porto &amp; Norte">
-<meta property="og:description" content="Representação fiduciária independente, curadoria patrimonial e colocação confidencial off-market no Grande Porto e Costa Atlântica.">
+<meta property="og:description" content="Representação fiduciária independente, curadoria patrimonial, colocação confidencial off-market e análises de mercado no Grande Porto.">
 <meta property="og:image" content="https://renatoleao.pt/images/renato-leao-advisory.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,6 +55,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tratamento imediato de contingência fotográfica (antes do render da imagem) -->
+<script>
+  window.handlePhotoMissing = function(imgEl){
+    if(imgEl) imgEl.style.display = 'none';
+    var placeholder = document.getElementById('photoPlaceholder');
+    if(placeholder) placeholder.style.display = 'flex';
+  };
+</script>
 
 <!-- Grafo Semântico Schema.org (JSON-LD) para Autoridade GEO/AEO e Local -->
 <script type="application/ld+json">
@@ -317,7 +326,7 @@
     max-width:var(--maxw); margin:0 auto;
   }
   @media(min-width:768px){ .nav__inner{ padding:20px 48px; } }
-  .nav__brand{ display:flex; align-items:center; gap:12px; color:var(--marfim); }
+  .nav__brand{ display:flex; align-items:center; gap:12px; color:var(--marfim); flex:none; }
   .nav__name{ font-family:'Bodoni Moda',serif; font-size:20px; font-weight:600; letter-spacing:0.02em; }
   .nav__badge{
     font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.14em;
@@ -326,11 +335,11 @@
   }
   
   .nav__links{
-    display:none; gap:26px; font-size:12px; letter-spacing:0.08em; color:var(--marfim-80);
+    display:none; gap:20px; font-size:11.5px; letter-spacing:0.07em; color:var(--marfim-80);
     text-transform:uppercase; font-family:'IBM Plex Mono', monospace;
   }
-  @media(min-width:920px){ .nav__links{ display:flex; } }
-  @media(min-width:1120px){ .nav__links{ gap:34px; font-size:12.5px; } }
+  @media(min-width:1024px){ .nav__links{ display:flex; } }
+  @media(min-width:1180px){ .nav__links{ gap:26px; font-size:12px; } }
   .nav__links a{ transition:color .2s var(--ease); position:relative; padding:4px 0; }
   .nav__links a:hover{ color:var(--cobre); }
   .nav__links a::after{
@@ -339,8 +348,17 @@
   }
   .nav__links a:hover::after{ width:100%; }
 
-  .nav__right{ display:flex; align-items:center; gap:12px; }
-  @media(min-width:768px){ .nav__right{ gap:16px; } }
+  /* Estado activo dinâmico nos itens de navegação */
+  .nav__links a.is-active,
+  .nav__mobile-drawer a.is-active{
+    color:var(--cobre-light) !important;
+  }
+  .nav__links a.is-active::after{
+    width:100%;
+  }
+
+  .nav__right{ display:flex; align-items:center; gap:12px; flex:none; }
+  @media(min-width:768px){ .nav__right{ gap:14px; } }
 
   .lang-toggle{
     font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em;
@@ -349,14 +367,14 @@
   }
   .lang-toggle:hover{ border-color:var(--cobre); color:var(--cobre); }
   .nav__cta{ display:none; }
-  @media(min-width:680px){ .nav__cta{ display:inline-flex; padding:10px 20px; font-size:12.5px; } }
+  @media(min-width:680px){ .nav__cta{ display:inline-flex; padding:10px 18px; font-size:12px; } }
 
   .nav__mobile-btn{
     display:flex; flex-direction:column; justify-content:center; gap:5px;
     width:42px; height:42px; padding:8px; cursor:pointer;
     border:1px solid var(--ardosia-line); border-radius:var(--radius);
   }
-  @media(min-width:920px){ .nav__mobile-btn{ display:none; } }
+  @media(min-width:1024px){ .nav__mobile-btn{ display:none; } }
   .nav__mobile-btn span{
     display:block; width:100%; height:1.5px; background:var(--marfim);
     transition:transform .25s var(--ease), opacity .25s var(--ease);
@@ -371,7 +389,9 @@
     border-bottom:1px solid var(--ardosia-line);
     padding:24px 24px 32px;
     z-index:49;
-    flex-direction:column; gap:18px;
+    flex-direction:column; gap:14px;
+    max-height:calc(100vh - 73px);
+    overflow-y:auto;
     animation:slideDown .25s var(--ease) forwards;
   }
   @keyframes slideDown{
@@ -379,10 +399,10 @@
     to{ opacity:1; transform:translateY(0); }
   }
   .nav__mobile-drawer.is-open{ display:flex; }
-  @media(min-width:920px){ .nav__mobile-drawer{ display:none !important; } }
+  @media(min-width:1024px){ .nav__mobile-drawer{ display:none !important; } }
   .nav__mobile-drawer a{
     font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.12em;
-    color:var(--marfim); text-transform:uppercase; padding:12px 0;
+    color:var(--marfim); text-transform:uppercase; padding:11px 0;
     border-bottom:1px solid var(--ardosia-line);
     display:flex; align-items:center; justify-content:space-between;
   }
@@ -403,7 +423,7 @@
     max-width:var(--maxw); margin:0 auto; padding:0 24px 48px;
     display:grid; gap:24px;
   }
-  @media(min-width:768px){ .hero__inner{ padding:0 48px 72px; gap:28px; } }
+  @media(min-width:768px){ .hero{ padding:160px 0 0 0; } .hero__inner{ padding:0 48px 72px; gap:28px; } }
   .hero__eyebrow{ margin-bottom:4px; }
   .hero__title{
     font-size:clamp(2.1rem, 5.2vw + 0.5rem, 4.25rem);
@@ -478,7 +498,7 @@
     color:var(--cobre); text-transform:uppercase; margin-bottom:8px;
   }
 
-  /* Territórios Prime (Layout Fluido para Tablets) */
+  /* Territórios Prime */
   .areas{ content-visibility:auto; }
   .areas__head{ max-width:64ch; margin-bottom:56px; display:flex; flex-direction:column; gap:16px; }
   .areas__title{ font-size:clamp(1.85rem, 3.4vw + 0.5rem, 2.75rem); }
@@ -499,6 +519,388 @@
   .area__icon{ width:28px; height:28px; color:var(--cobre); }
   .area__name{ font-family:'Bodoni Moda',serif; font-size:22px; font-weight:600; }
   .area__text{ font-size:14px; color:var(--marfim-80); line-height:1.65; }
+
+  /* ====================================================================
+     SECÇÃO NEWSLETTER & PRIVATE BRIEFINGS (EDITORIAL & INTERATIVA)
+     ==================================================================== */
+  .newsletter-sec{
+    background:var(--pedra);
+    border-bottom:1px solid var(--linha);
+    position:relative;
+  }
+  .newsletter__header{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    margin-bottom:48px;
+  }
+  @media(min-width:900px){
+    .newsletter__header{
+      flex-direction:row;
+      align-items:flex-end;
+      justify-content:space-between;
+    }
+  }
+  .newsletter__title{
+    font-size:clamp(1.85rem, 3.4vw + 0.5rem, 2.75rem);
+    margin-top:12px;
+    max-width:22ch;
+  }
+  .newsletter__subtitle{
+    font-size:15.5px;
+    color:var(--tinta-70);
+    max-width:46ch;
+    line-height:1.65;
+  }
+
+  /* Cartão de Subscrição VIP */
+  .newsletter-sub-box{
+    background:var(--ardosia);
+    color:var(--marfim);
+    border:1px solid var(--ardosia-line);
+    padding:32px 24px;
+    border-radius:var(--radius);
+    margin-bottom:56px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+    align-items:center;
+    box-shadow:0 20px 40px -15px rgba(20,26,32,0.22);
+  }
+  @media(min-width:920px){
+    .newsletter-sub-box{
+      grid-template-columns:1.1fr 0.9fr;
+      padding:44px 48px;
+      gap:48px;
+    }
+  }
+  .newsletter-sub-box__title{
+    font-family:'Bodoni Moda', serif;
+    font-size:clamp(1.45rem, 2.2vw, 1.95rem);
+    font-weight:500;
+    color:var(--marfim);
+    margin-bottom:10px;
+  }
+  .newsletter-sub-box__desc{
+    font-size:14.5px;
+    color:var(--marfim-80);
+    line-height:1.6;
+    max-width:48ch;
+  }
+  .newsletter-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .newsletter-form__row{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  @media(min-width:540px){
+    .newsletter-form__row{
+      flex-direction:row;
+    }
+  }
+  .newsletter-form__input{
+    flex:1;
+    background:var(--ardosia-2);
+    border:1px solid var(--ardosia-line);
+    padding:14px 16px;
+    border-radius:var(--radius);
+    color:var(--marfim);
+    font-size:15px;
+    transition:border-color .2s var(--ease);
+  }
+  .newsletter-form__input:focus{
+    border-color:var(--cobre);
+    outline:none;
+  }
+  .newsletter-form__input::placeholder{
+    color:var(--marfim-50);
+  }
+  .newsletter-form__note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--marfim-50);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .newsletter-form__status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cobre-light);
+    display:none;
+    padding:10px 12px;
+    background:rgba(189,128,71,0.12);
+    border-left:2px solid var(--cobre);
+  }
+  .newsletter-form__status.is-visible{ display:block; }
+
+  /* Barra de Filtros do Arquivo */
+  .newsletter-controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:28px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--linha);
+  }
+  .newsletter-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .nl-tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border:1px solid var(--linha);
+    border-radius:var(--radius);
+    background:var(--pedra-card);
+    color:var(--tinta-70);
+    cursor:pointer;
+    transition:all .2s var(--ease);
+  }
+  .nl-tab:hover{
+    border-color:var(--cobre);
+    color:var(--tinta);
+  }
+  .nl-tab.is-active{
+    background:var(--ardosia);
+    color:var(--marfim);
+    border-color:var(--ardosia);
+  }
+  .newsletter-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--tinta-70);
+    text-transform:uppercase;
+  }
+
+  /* Grelha de Edições */
+  .newsletter-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  @media(min-width:680px){
+    .newsletter-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media(min-width:1040px){
+    .newsletter-grid{ grid-template-columns:repeat(3, 1fr); }
+  }
+
+  .nl-card{
+    background:var(--pedra-card);
+    border:1px solid var(--linha);
+    padding:32px 28px;
+    border-radius:var(--radius);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+    position:relative;
+  }
+  .nl-card:hover{
+    background:#FFFFFF;
+    border-color:var(--cobre);
+    transform:translateY(-3px);
+    box-shadow:0 16px 32px -12px rgba(23,24,22,0.10);
+  }
+  .nl-card__top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .nl-card__edition{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    color:var(--cobre-dark);
+    background:var(--cobre-soft);
+    padding:4px 9px;
+    border-radius:2px;
+  }
+  .nl-card__tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--tinta-70);
+  }
+  .nl-card__title{
+    font-family:'Bodoni Moda', serif;
+    font-size:21px;
+    font-weight:600;
+    line-height:1.25;
+    color:var(--tinta);
+  }
+  .nl-card__summary{
+    font-size:14px;
+    color:var(--tinta-70);
+    line-height:1.65;
+  }
+  .nl-card__footer{
+    margin-top:auto;
+    padding-top:18px;
+    border-top:1px solid var(--linha);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .nl-card__btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    padding:8px 0;
+    transition:color .2s var(--ease);
+  }
+  .nl-card__btn--preview{
+    color:var(--tinta);
+  }
+  .nl-card__btn--preview:hover{
+    color:var(--cobre-dark);
+  }
+  .nl-card__btn--ext{
+    color:var(--cobre-dark);
+  }
+  .nl-card__btn--ext:hover{
+    color:var(--tinta);
+  }
+
+  /* Modal Leitor de Newsletter (Preview In-Page) */
+  .nl-reader-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:110;
+    background:rgba(13,18,22,0.92);
+    backdrop-filter:blur(10px);
+    padding:16px;
+    align-items:center;
+    justify-content:center;
+  }
+  @media(min-width:768px){
+    .nl-reader-modal{ padding:32px; }
+  }
+  .nl-reader-modal.is-open{ display:flex; }
+  .nl-reader-window{
+    background:var(--ardosia-2);
+    border:1px solid var(--cobre);
+    border-radius:var(--radius);
+    width:100%;
+    max-width:960px;
+    height:88vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 28px 60px rgba(0,0,0,0.65);
+  }
+  .nl-reader-bar{
+    background:var(--ardosia-dark);
+    padding:14px 20px;
+    border-bottom:1px solid var(--ardosia-line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex:none;
+  }
+  .nl-reader-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+  }
+  .nl-reader-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    font-weight:600;
+    background:var(--cobre);
+    color:var(--marfim);
+    padding:3px 8px;
+    border-radius:2px;
+    flex:none;
+  }
+  .nl-reader-title{
+    font-family:'Bodoni Moda', serif;
+    font-size:17px;
+    color:var(--marfim);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .nl-reader-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:none;
+  }
+  .nl-reader-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:2px;
+    border:1px solid var(--ardosia-line);
+    color:var(--marfim);
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:all .2s var(--ease);
+  }
+  .nl-reader-btn:hover{
+    border-color:var(--cobre);
+    color:var(--cobre);
+  }
+  .nl-reader-btn--close{
+    background:rgba(248,246,240,0.06);
+  }
+  .nl-reader-body{
+    flex:1;
+    position:relative;
+    background:#FFFFFF;
+  }
+  .nl-reader-iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    display:block;
+  }
+  .nl-reader-loading{
+    position:absolute;
+    inset:0;
+    background:var(--ardosia);
+    color:var(--marfim-80);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    pointer-events:none;
+    transition:opacity .3s var(--ease);
+  }
+  .nl-reader-loading.is-hidden{ opacity:0; }
 
   /* Secção Sobre / Perfil Executivo */
   .about__grid{ display:grid; grid-template-columns:1fr; gap:48px; align-items:start; }
@@ -599,7 +1001,6 @@
   .form-group{ display:flex; flex-direction:column; gap:8px; }
   .form-label{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; color:var(--marfim-80); text-transform:uppercase; }
   
-  /* Inputs com dimensão de 16px para evitar zoom em iOS */
   .form-input, .form-select, .form-textarea{
     background:var(--ardosia); border:1px solid var(--ardosia-line);
     padding:14px 15px; border-radius:var(--radius); color:var(--marfim);
@@ -622,7 +1023,6 @@
   .form-radio-label:has(input:checked){ border-color:var(--cobre); background:var(--cobre-soft); color:var(--cobre); font-weight:600; }
   .form-radio-label input{ display:none; }
 
-  /* Seletor NDA de Alta Confidencialidade */
   .form-nda-box{
     display:flex; align-items:flex-start; gap:12px;
     padding:12px 14px; background:rgba(20,26,32,0.6);
@@ -765,11 +1165,12 @@
       <span class="nav__badge">PRIVATE</span>
     </a>
     
-    <!-- Menu em Estações de Trabalho -->
+    <!-- Menu em Estações de Trabalho (Com Separador Newsletter) -->
     <ul class="nav__links">
-      <li><a href="#pilares" data-pt="Métricas Prime" data-en="Prime Metrics">Métricas Prime</a></li>
+      <li><a href="#pilares" data-pt="Métricas" data-en="Metrics">Métricas</a></li>
       <li><a href="#advisory" data-pt="Advisory" data-en="Advisory">Advisory</a></li>
-      <li><a href="#enderecos" data-pt="Endereços Prime" data-en="Prime Addresses">Endereços Prime</a></li>
+      <li><a href="#enderecos" data-pt="Territórios" data-en="Territories">Territórios</a></li>
+      <li><a href="#newsletter" data-pt="Newsletter" data-en="Newsletter">Newsletter</a></li>
       <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
       <li><a href="#processo" data-pt="Processo" data-en="Process">Processo</a></li>
       <li><a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a></li>
@@ -798,6 +1199,7 @@
     <a href="#pilares" class="js-nav-item" data-pt="Métricas Prime" data-en="Prime Metrics">Métricas Prime</a>
     <a href="#advisory" class="js-nav-item" data-pt="Serviços Advisory" data-en="Advisory Services">Serviços Advisory</a>
     <a href="#enderecos" class="js-nav-item" data-pt="Endereços Prime" data-en="Prime Addresses">Endereços Prime</a>
+    <a href="#newsletter" class="js-nav-item" data-pt="Newsletter &amp; Arquivo" data-en="Newsletter &amp; Archive">Newsletter &amp; Arquivo</a>
     <a href="#sobre" class="js-nav-item" data-pt="Sobre Renato Leão" data-en="About Renato Leão">Sobre Renato Leão</a>
     <a href="#processo" class="js-nav-item" data-pt="Metodologia Private Desk" data-en="Private Desk Process">Metodologia Private Desk</a>
     <a href="#contacto" class="js-nav-item" data-pt="Contacto Confidencial" data-en="Confidential Inquiry">Contacto Confidencial</a>
@@ -821,11 +1223,9 @@
         <span data-pt="Aceder a Oportunidades Off-Market" data-en="Access Off-Market Opportunities">Aceder a Oportunidades Off-Market</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="https://wa.me/351916306106" target="_blank" rel="noopener" class="btn btn--ghost-dark js-whatsapp"
-         data-msg-pt="Olá Renato, gostaria de agendar uma reunião confidencial sobre activos prime no Porto."
-         data-msg-en="Hello Renato, I would like to arrange a confidential meeting regarding prime assets in Porto.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.6-6.7M20 4l-5.2 5.2M9 12a3 3 0 0 0 4 2.8M9 12a3 3 0 0 1 1-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-pt="Conversa Confidencial" data-en="Confidential Briefing">Conversa Confidencial</span>
+      <a href="#newsletter" class="btn btn--ghost-dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span data-pt="Ler Private Briefings" data-en="Read Private Briefings">Ler Private Briefings</span>
       </a>
     </div>
 
@@ -1027,41 +1427,90 @@
   </div>
 </section>
 
+<!-- ================= SEPARADOR DEDICADO: NEWSLETTER & PRIVATE BRIEFINGS ================= -->
+<section class="section newsletter-sec" id="newsletter">
+  <div class="container">
+    <div class="newsletter__header reveal">
+      <div>
+        <p class="eyebrow" data-pt="Inteligência de Mercado &amp; Arquivo" data-en="Market Intelligence &amp; Archive">Inteligência de Mercado &amp; Arquivo</p>
+        <h2 class="display newsletter__title" data-pt="Private Briefings &amp; Newsletter." data-en="Private Briefings &amp; Newsletter.">Private Briefings &amp; Newsletter.</h2>
+      </div>
+      <p class="newsletter__subtitle" data-pt="Análises periódicas sobre dinâmicas de valorização, tendências patrimoniais e oportunidades seleccionadas no mercado prime do Porto e Norte de Portugal. Consulte as edições anteriores ou subscreva para recepção directa." data-en="Periodic analyses on valuation dynamics, wealth trends, and curated opportunities in Porto and Northern Portugal's prime real estate market. Browse past editions or subscribe for direct delivery.">Análises periódicas sobre dinâmicas de valorização, tendências patrimoniais e oportunidades seleccionadas no mercado prime do Porto e Norte de Portugal. Consulte as edições anteriores ou subscreva para recepção directa.</p>
+    </div>
+
+    <!-- Caixa de Subscrição Privada -->
+    <div class="newsletter-sub-box reveal">
+      <div>
+        <span class="eyebrow" style="margin-bottom:10px;" data-pt="Distribuição Directa" data-en="Direct Distribution">Distribuição Directa</span>
+        <h3 class="newsletter-sub-box__title" data-pt="Receba as próximas edições em primeira mão." data-en="Receive upcoming editions firsthand.">Receba as próximas edições em primeira mão.</h3>
+        <p class="newsletter-sub-box__desc" data-pt="Junte-se a investidores, family offices e clientes privados que acompanham a evolução dos eixos mais exclusivos do Grande Porto, sem ruído comercial." data-en="Join investors, family offices, and private clients tracking the evolution of Greater Porto's most exclusive corridors, free from commercial noise.">Junte-se a investidores, family offices e clientes privados que acompanham a evolução dos eixos mais exclusivos do Grande Porto, sem ruído comercial.</p>
+      </div>
+
+      <form class="newsletter-form" id="newsletterSubscribeForm" onsubmit="subscribeNewsletter(event);">
+        <div class="newsletter-form__row">
+          <input type="text" class="newsletter-form__input" id="nl_sub_name" placeholder="Nome / Name" required aria-label="Nome">
+          <input type="email" class="newsletter-form__input" id="nl_sub_email" placeholder="Email profissional ou privado" required aria-label="Email">
+        </div>
+        <button type="submit" class="btn btn--primary" id="nlSubBtn" style="width:100%;">
+          <span data-pt="Subscrever Private Briefing" data-en="Subscribe to Private Briefing">Subscrever Private Briefing</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="newsletter-form__note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#BD8047" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-pt="Confidencialidade garantida. Cancelamento possível a qualquer momento." data-en="Confidentiality guaranteed. Unsubscribe at any time.">Confidencialidade garantida. Cancelamento possível a qualquer momento.</span>
+        </div>
+        <div class="newsletter-form__status" id="nlSubStatus" role="status"></div>
+      </form>
+    </div>
+
+    <!-- Controlos e Filtros do Arquivo -->
+    <div class="newsletter-controls reveal">
+      <div class="newsletter-tabs" role="tablist" aria-label="Filtrar edições da newsletter">
+        <button type="button" class="nl-tab is-active" data-filter="all" data-pt="Todas as Edições" data-en="All Editions">Todas as Edições</button>
+        <button type="button" class="nl-tab" data-filter="recent" data-pt="Mais Recentes" data-en="Latest Issues">Mais Recentes</button>
+        <button type="button" class="nl-tab" data-filter="archive" data-pt="Arquivo Inicial" data-en="Early Archive">Arquivo Inicial</button>
+      </div>
+      <div class="newsletter-count" id="nlCountLabel">07 EDIÇÕES PUBLICADAS</div>
+    </div>
+
+    <!-- Grelha Dinâmica de Edições (Gerada via JS para fácil expansão futura) -->
+    <div class="newsletter-grid" id="newsletterGrid"></div>
+  </div>
+</section>
+
 <!-- ================= SOBRE RENATO LEÃO ================= -->
 <section class="section" id="sobre">
   <div class="container">
     <div class="about__grid">
-      <!-- Painel e Retrato com Imagem Otimizada Sem Falhas 404 -->
       <div class="about__side reveal">
         <div class="about__photo-container" id="photoFrame">
-  <img id="consultantPhoto"
-       src="renato-leao-advisory.jpg"
-       alt="Renato Leão · Private Advisor em Imobiliário Prime no Porto"
-       class="about__photo"
-       width="440"
-       height="550"
-       loading="lazy"
-       decoding="async"
-       onerror="handlePhotoMissing(this);">
-  
-  <div class="about__photo-glow"></div>
+          <img id="consultantPhoto"
+               src="renato-leao-advisory.jpg"
+               alt="Renato Leão · Private Advisor em Imobiliário Prime no Porto"
+               class="about__photo"
+               width="440"
+               height="550"
+               loading="lazy"
+               decoding="async"
+               onerror="handlePhotoMissing(this);">
+          
+          <div class="about__photo-glow"></div>
 
-  <!-- Silhueta Vetorial de Reserva -->
-  <div class="about__photo-placeholder" id="photoPlaceholder" style="display:none;">
-    <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="38" r="22" stroke="#BD8047" stroke-width="1.8" fill="rgba(189,128,71,0.08)"/>
-      <path d="M22 108 C22 76 34 68 50 68 C66 68 78 76 78 108" stroke="#BD8047" stroke-width="1.8" fill="rgba(189,128,71,0.12)"/>
-      <path d="M42 68 L50 82 L58 68" stroke="#F8F6F0" stroke-width="1.6" fill="none"/>
-      <line x1="50" y1="82" x2="50" y2="108" stroke="#F8F6F0" stroke-width="1.4"/>
-    </svg>
-    <div style="display:flex; flex-direction:column; gap:6px;">
-      <span style="font-family:'Bodoni Moda',serif; font-size:20px; color:var(--marfim);">Renato Leão</span>
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--cobre); letter-spacing:0.08em;">Private Advisory</span>
-    </div>
-  </div>
+          <div class="about__photo-placeholder" id="photoPlaceholder" style="display:none;">
+            <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="38" r="22" stroke="#BD8047" stroke-width="1.8" fill="rgba(189,128,71,0.08)"/>
+              <path d="M22 108 C22 76 34 68 50 68 C66 68 78 76 78 108" stroke="#BD8047" stroke-width="1.8" fill="rgba(189,128,71,0.12)"/>
+              <path d="M42 68 L50 82 L58 68" stroke="#F8F6F0" stroke-width="1.6" fill="none"/>
+              <line x1="50" y1="82" x2="50" y2="108" stroke="#F8F6F0" stroke-width="1.4"/>
+            </svg>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span style="font-family:'Bodoni Moda',serif; font-size:20px; color:var(--marfim);">Renato Leão</span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--cobre); letter-spacing:0.08em;">Private Advisory</span>
+            </div>
+          </div>
 
-  <span class="about__photo-label">Renato Leão · Private Advisory</span>
-</div>
+          <span class="about__photo-label">Renato Leão · Private Advisory</span>
+        </div>
 
         <div class="about__card">
           <div>
@@ -1223,7 +1672,6 @@
           <textarea class="form-textarea" id="inq_notes" rows="3" placeholder="Localização pretendida (Foz, Boavista, Costa Oceânica de Gaia), tipologia ou critérios específicos..."></textarea>
         </div>
 
-        <!-- Seletor de Protocolo NDA de Alta Confidencialidade -->
         <label class="form-nda-box" for="inq_nda">
           <input type="checkbox" id="inq_nda" name="nda">
           <span class="form-nda-text" data-pt="Solicitar formalização de Acordo de Confidencialidade (NDA) para acesso aos dossiês e activos off-market." data-en="Request Non-Disclosure Agreement (NDA) formalization to access confidential dossiers and off-market assets.">Solicitar formalização de Acordo de Confidencialidade (NDA) para acesso aos dossiês e activos off-market.</span>
@@ -1237,6 +1685,34 @@
   </div>
 </section>
 </main>
+
+<!-- ================= MODAL LEITOR DE NEWSLETTER ================= -->
+<div class="nl-reader-modal" id="nlReaderModal" role="dialog" aria-modal="true" aria-labelledby="nlReaderTitle">
+  <div class="nl-reader-window">
+    <div class="nl-reader-bar">
+      <div class="nl-reader-info">
+        <span class="nl-reader-badge" id="nlReaderEdition">EDIÇÃO #007</span>
+        <h3 class="nl-reader-title" id="nlReaderTitle">Private Briefing</h3>
+      </div>
+      <div class="nl-reader-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="nl-reader-btn" id="nlReaderExternalBtn">
+          <span data-pt="Abrir Separador" data-en="Open Tab">Abrir Separador</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+        <button type="button" class="nl-reader-btn nl-reader-btn--close" onclick="closeNlReader();" aria-label="Fechar leitor">
+          <span data-pt="Fechar" data-en="Close">Fechar</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="nl-reader-body">
+      <div class="nl-reader-loading" id="nlReaderLoading">
+        <span data-pt="A carregar edição do arquivo..." data-en="Loading archive edition...">A carregar edição do arquivo...</span>
+      </div>
+      <iframe class="nl-reader-iframe" id="nlReaderIframe" title="Pré-visualização da Newsletter" onload="document.getElementById('nlReaderLoading').classList.add('is-hidden');"></iframe>
+    </div>
+  </div>
+</div>
 
 <!-- ================= MODAL DE FEEDBACK ================= -->
 <div class="feedback-modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1258,7 +1734,6 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
-      <!-- Marca & Síntese Fiduciária -->
       <div class="footer__brand-block">
         <div class="footer__brand-header">
           <span class="footer__brand-name">Renato Leão</span>
@@ -1268,20 +1743,19 @@
         <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--cobre); letter-spacing:0.08em;" data-pt="PORTO · FOZ · GAIA COSTA · NORTE" data-en="PORTO · FOZ · GAIA COAST · NORTH">PORTO · FOZ · GAIA COSTA · NORTE</div>
       </div>
 
-      <!-- Navegação Rápida -->
       <div class="footer__col">
         <div class="footer__col-title" data-pt="Navegação" data-en="Navigation">Navegação</div>
         <ul class="footer__links-list">
           <li><a href="#pilares" class="footer__link" data-pt="Métricas Prime" data-en="Prime Metrics">Métricas Prime</a></li>
           <li><a href="#advisory" class="footer__link" data-pt="Serviços Advisory" data-en="Advisory Services">Serviços Advisory</a></li>
           <li><a href="#enderecos" class="footer__link" data-pt="Endereços Prime" data-en="Prime Addresses">Endereços Prime</a></li>
+          <li><a href="#newsletter" class="footer__link" data-pt="Newsletter &amp; Briefings" data-en="Newsletter &amp; Briefings">Newsletter &amp; Briefings</a></li>
           <li><a href="#sobre" class="footer__link" data-pt="Perfil &amp; Abordagem" data-en="Profile &amp; Approach">Perfil &amp; Abordagem</a></li>
           <li><a href="#processo" class="footer__link" data-pt="Metodologia" data-en="Methodology">Metodologia</a></li>
           <li><a href="#contacto" class="footer__link" data-pt="Contacto Privado" data-en="Private Inquiry">Contacto Privado</a></li>
         </ul>
       </div>
 
-      <!-- Territórios Prime -->
       <div class="footer__col">
         <div class="footer__col-title" data-pt="Territórios Prime" data-en="Prime Territories">Territórios Prime</div>
         <ul class="footer__links-list">
@@ -1294,7 +1768,6 @@
         </ul>
       </div>
 
-      <!-- Private Desk & Contactos -->
       <div class="footer__col">
         <div class="footer__col-title" data-pt="Private Desk" data-en="Private Desk">Private Desk</div>
         <div class="footer__contact-item">
@@ -1321,7 +1794,6 @@
       </div>
     </div>
 
-    <!-- Barra Inferior Legal -->
     <div class="footer__bottom">
       <div class="footer__legal">
         <p data-pt="Private Advisory &amp; Luxury Real Estate — Porto &amp; Norte de Portugal. Esta página constitui uma apresentação profissional executiva e independente no âmbito da representação e assessoria fiduciária de clientes no mercado imobiliário prime." data-en="Private Advisory &amp; Luxury Real Estate — Porto &amp; Northern Portugal. This web presentation serves as an executive independent showcase for client representation and fiduciary advisory within prime real estate.">Private Advisory &amp; Luxury Real Estate — Porto &amp; Norte de Portugal. Esta página constitui uma apresentação profissional executiva e independente no âmbito da representação e assessoria fiduciária de clientes no mercado imobiliário prime.</p>
@@ -1364,14 +1836,233 @@
 <script>
   (function(){
     var currentLang = 'pt';
+    var currentFilter = 'all';
     var langBtn = document.getElementById('lang-toggle');
     var pendingWaUrl = '';
 
-    // Tratamento de contingência fotográfica limpo sem encadeamento de 404
-    window.handlePhotoMissing = function(imgEl){
-      imgEl.style.display = 'none';
-      var placeholder = document.getElementById('photoPlaceholder');
-      if(placeholder) placeholder.style.display = 'flex';
+    /* =========================================================================
+       REPOSITÓRIO MODULAR DE NEWSLETTERS (ADICIONE NOVAS EDIÇÕES AQUI NO TOPO)
+       Para adicionar uma nova newsletter no futuro, basta duplicar o primeiro
+       bloco abaixo e alterar o número, título, resumo e URL do Vercel.
+       ========================================================================= */
+    var NEWSLETTERS = [
+      {
+        id: '007',
+        category: 'recent',
+        url: 'https://renatoleaopt-newsletter-007.vercel.app/',
+        tagPt: 'ANÁLISE DE MERCADO',
+        tagEn: 'MARKET ANALYSIS',
+        titlePt: 'Private Briefing #007 · Perspectivas & Activos Prime',
+        titleEn: 'Private Briefing #007 · Prime Assets & Outlook',
+        summaryPt: 'Leitura estratégica sobre a dinâmica actual do segmento residencial de luxo no Grande Porto e oportunidades seleccionadas.',
+        summaryEn: 'Strategic reading on current luxury residential dynamics in Greater Porto and curated investment opportunities.'
+      },
+      {
+        id: '006',
+        category: 'recent',
+        url: 'https://renatoleaopt-newsletter-006.vercel.app/',
+        tagPt: 'CURADORIA PATRIMONIAL',
+        tagEn: 'WEALTH CURATION',
+        titlePt: 'Private Briefing #006 · Eixos Nobres & Liquidez',
+        titleEn: 'Private Briefing #006 · Prime Corridors & Liquidity',
+        summaryPt: 'Análise comparativa da procura internacional nos corredores da Foz do Douro, Nevogilde e Costa Atlântica.',
+        summaryEn: 'Comparative analysis of international demand across Foz do Douro, Nevogilde, and Atlantic coastal corridors.'
+      },
+      {
+        id: '005',
+        category: 'recent',
+        url: 'https://renatoleaopt-newsletter-005.vercel.app/',
+        tagPt: 'ESTRATÉGIA OFF-MARKET',
+        tagEn: 'OFF-MARKET STRATEGY',
+        titlePt: 'Private Briefing #005 · Discrição & Valorização',
+        titleEn: 'Private Briefing #005 · Discretion & Appreciation',
+        summaryPt: 'Como a colocação confidencial protege o valor patrimonial dos imóveis singulares junto de investidores qualificados.',
+        summaryEn: 'How confidential placement safeguards the patrimonial value of trophy properties among vetted investors.'
+      },
+      {
+        id: '004',
+        category: 'recent',
+        url: 'https://renatoleaopt-newsletter-004.vercel.app/',
+        tagPt: 'TERRITÓRIO PRIME',
+        tagEn: 'PRIME TERRITORY',
+        titlePt: 'Private Briefing #004 · Frente Atlântica & Douro',
+        titleEn: 'Private Briefing #004 · Atlantic Front & Douro',
+        summaryPt: 'Mapeamento das zonas de maior resiliência de capital entre a Avenida da Boavista e a Costa Oceânica de Gaia.',
+        summaryEn: 'Mapping top capital-resilient zones between Avenida da Boavista and Gaia’s Oceanic Coastline.'
+      },
+      {
+        id: '003',
+        category: 'archive',
+        url: 'https://renatoleaopt-newsletter-003.vercel.app/',
+        tagPt: 'INVESTIMENTO & CAPITAL',
+        tagEn: 'INVESTMENT & CAPITAL',
+        titlePt: 'Private Briefing #003 · Alocação de Capital HNW',
+        titleEn: 'Private Briefing #003 · HNW Capital Allocation',
+        summaryPt: 'Critérios fiduciários para a selecção de moradias de assinatura e activos de reabilitação no centro histórico.',
+        summaryEn: 'Fiduciary criteria for selecting signature villas and heritage restoration assets in the historic centre.'
+      },
+      {
+        id: '002',
+        category: 'archive',
+        url: 'https://renatoleaopt-newsletter-002.vercel.app/',
+        tagPt: 'TENDÊNCIAS & PROCURA',
+        tagEn: 'TRENDS & DEMAND',
+        titlePt: 'Private Briefing #002 · O Perfil do Comprador Global',
+        titleEn: 'Private Briefing #002 · Global Buyer Profile',
+        summaryPt: 'O que procuram as famílias internacionais e family offices que escolhem o Norte de Portugal para residir e investir.',
+        summaryEn: 'What international families and family offices seek when choosing Northern Portugal for residence and capital preservation.'
+      },
+      {
+        id: '001',
+        category: 'archive',
+        url: 'https://renatoleaopt-newsletter-001.vercel.app/',
+        tagPt: 'EDIÇÃO INAUGURAL',
+        tagEn: 'INAUGURAL EDITION',
+        titlePt: 'Private Briefing #001 · Visão Private Advisory',
+        titleEn: 'Private Briefing #001 · Private Advisory Vision',
+        summaryPt: 'Apresentação da abordagem fiduciária independente e dos fundamentos do mercado imobiliário prime no Porto.',
+        summaryEn: 'Introduction to our independent fiduciary approach and the fundamentals of Porto’s prime real estate market.'
+      }
+    ];
+
+    /* Renderização dinâmica da grelha de Newsletters */
+    function renderNewsletters(){
+      var grid = document.getElementById('newsletterGrid');
+      var countLabel = document.getElementById('nlCountLabel');
+      if(!grid) return;
+
+      var filtered = NEWSLETTERS.filter(function(item){
+        if(currentFilter === 'all') return true;
+        return item.category === currentFilter;
+      });
+
+      if(countLabel){
+        var numStr = filtered.length < 10 ? '0' + filtered.length : filtered.length;
+        countLabel.textContent = currentLang === 'pt'
+          ? numStr + ' EDIÇÕES PUBLICADAS'
+          : numStr + ' PUBLISHED EDITIONS';
+      }
+
+      grid.innerHTML = filtered.map(function(nl){
+        var edLabel = currentLang === 'pt' ? 'EDIÇÃO #' + nl.id : 'ISSUE #' + nl.id;
+        var tag = currentLang === 'pt' ? nl.tagPt : nl.tagEn;
+        var title = currentLang === 'pt' ? nl.titlePt : nl.titleEn;
+        var summary = currentLang === 'pt' ? nl.summaryPt : nl.summaryEn;
+        var btnRead = currentLang === 'pt' ? 'Visualizar Edição' : 'Preview Issue';
+        var btnExt = currentLang === 'pt' ? 'Abrir Link' : 'Open Link';
+
+        return '' +
+          '<article class="nl-card">' +
+            '<div class="nl-card__top">' +
+              '<span class="nl-card__edition">' + edLabel + '</span>' +
+              '<span class="nl-card__tag">' + tag + '</span>' +
+            '</div>' +
+            '<h3 class="nl-card__title">' + title + '</h3>' +
+            '<p class="nl-card__summary">' + summary + '</p>' +
+            '<div class="nl-card__footer">' +
+              '<button type="button" class="nl-card__btn nl-card__btn--preview" onclick="openNlReader(\'' + nl.id + '\')">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' +
+                '<span>' + btnRead + '</span>' +
+              '</button>' +
+              '<a href="' + nl.url + '" target="_blank" rel="noopener noreferrer" class="nl-card__btn nl-card__btn--ext">' +
+                '<span>' + btnExt + '</span>' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>' +
+              '</a>' +
+            '</div>' +
+          '</article>';
+      }).join('');
+    }
+
+    /* Eventos dos Separadores/Filtros da Newsletter */
+    document.querySelectorAll('.nl-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        document.querySelectorAll('.nl-tab').forEach(function(t){ t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        currentFilter = tab.dataset.filter || 'all';
+        renderNewsletters();
+      });
+    });
+
+    /* Controlo do Leitor Modal (Pré-visualização Integrada) */
+    window.openNlReader = function(id){
+      var item = NEWSLETTERS.find(function(n){ return n.id === id; });
+      if(!item) return;
+
+      var modal = document.getElementById('nlReaderModal');
+      var iframe = document.getElementById('nlReaderIframe');
+      var loading = document.getElementById('nlReaderLoading');
+      var edBadge = document.getElementById('nlReaderEdition');
+      var titleEl = document.getElementById('nlReaderTitle');
+      var extBtn = document.getElementById('nlReaderExternalBtn');
+
+      loading.classList.remove('is-hidden');
+      edBadge.textContent = (currentLang === 'pt' ? 'EDIÇÃO #' : 'ISSUE #') + item.id;
+      titleEl.textContent = currentLang === 'pt' ? item.titlePt : item.titleEn;
+      extBtn.setAttribute('href', item.url);
+      iframe.src = item.url;
+
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeNlReader = function(){
+      var modal = document.getElementById('nlReaderModal');
+      var iframe = document.getElementById('nlReaderIframe');
+      modal.classList.remove('is-open');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    };
+
+    /* Fechar leitor ao clicar fora da janela ou pressionar ESC */
+    document.getElementById('nlReaderModal').addEventListener('click', function(e){
+      if(e.target === this) closeNlReader();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        closeNlReader();
+        closeFeedback();
+      }
+    });
+
+    /* Subscrição da Newsletter (Centralizada via WhatsApp) */
+    window.subscribeNewsletter = function(event){
+      event.preventDefault();
+      var nameInput = document.getElementById('nl_sub_name');
+      var emailInput = document.getElementById('nl_sub_email');
+      var statusBox = document.getElementById('nlSubStatus');
+
+      var subName = nameInput.value.trim();
+      var subEmail = emailInput.value.trim();
+      var subLang = currentLang.toUpperCase();
+      var subDate = new Date().toLocaleString('pt-PT');
+
+      try {
+        var saved = JSON.parse(localStorage.getItem('rl_nl_subscribers') || '[]');
+        saved.push({ Nome: subName, Email: subEmail, Idioma: subLang, Data: subDate });
+        localStorage.setItem('rl_nl_subscribers', JSON.stringify(saved));
+      } catch(e){}
+
+      var waText = currentLang === 'pt'
+        ? "Olá Renato, gostaria de subscrever a Private Briefing (Newsletter):\n" +
+          "- Nome: " + subName + "\n" +
+          "- Email: " + subEmail + "\n" +
+          "- Idioma: " + subLang
+        : "Hello Renato, I would like to subscribe to the Private Briefing (Newsletter):\n" +
+          "- Name: " + subName + "\n" +
+          "- Email: " + subEmail + "\n" +
+          "- Language: " + subLang;
+
+      var waUrl = "https://wa.me/351916306106?text=" + encodeURIComponent(waText);
+
+      nameInput.value = '';
+      emailInput.value = '';
+
+      statusBox.textContent = currentLang === 'pt'
+        ? 'A encaminhar o pedido de subscrição (' + subEmail + ') para o WhatsApp Private Desk...'
+        : 'Forwarding subscription request (' + subEmail + ') to WhatsApp Private Desk...';
+      statusBox.classList.add('is-visible');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     };
 
     function updateWhatsapp(){
@@ -1392,17 +2083,34 @@
       langBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
       langBtn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para português');
       updateWhatsapp();
+      renderNewsletters();
     }
 
-    langBtn.addEventListener('click', function(){
-      applyLang(currentLang === 'pt' ? 'en' : 'pt');
-    });
+    if(langBtn){
+      langBtn.addEventListener('click', function(){
+        applyLang(currentLang === 'pt' ? 'en' : 'pt');
+      });
+    }
 
     updateWhatsapp();
+    renderNewsletters();
 
-    // Menu móvel hambúrguer
+    // Menu móvel hambúrguer e destaque dinâmico do item seleccionado
     var mobileBtn = document.getElementById('mobileMenuBtn');
     var mobileDrawer = document.getElementById('mobileDrawer');
+    var allNavLinks = document.querySelectorAll('.nav__links a[href^="#"], .nav__mobile-drawer a[href^="#"]');
+
+    function setActiveNav(hash){
+      allNavLinks.forEach(function(link){
+        link.classList.toggle('is-active', hash && link.getAttribute('href') === hash);
+      });
+    }
+
+    allNavLinks.forEach(function(link){
+      link.addEventListener('click', function(){
+        setActiveNav(link.getAttribute('href'));
+      });
+    });
 
     if(mobileBtn && mobileDrawer){
       mobileBtn.addEventListener('click', function(){
@@ -1420,6 +2128,21 @@
       });
     }
 
+    // Actualiza o realce do menu conforme a secção visível ao fazer scroll
+    var trackedSections = document.querySelectorAll('main section[id]');
+    function updateActiveSectionOnScroll(){
+      var scrollPos = window.scrollY + 140;
+      var currentHash = '';
+      trackedSections.forEach(function(sec){
+        if(scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight){
+          currentHash = '#' + sec.id;
+        }
+      });
+      setActiveNav(currentHash);
+    }
+    window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+    updateActiveSectionOnScroll();
+
     // Scroll reveal com fallback para utilizadores com preferências de movimento reduzido
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reduceMotion && 'IntersectionObserver' in window){
@@ -1436,12 +2159,9 @@
       document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
     }
 
-    // Submissão assíncrona orientada a CRM / API e contingência WhatsApp
-    window.submitInquirySecure = async function(event){
+    // Submissão directa e centralizada no WhatsApp Private Desk (+351 916 306 106)
+    window.submitInquirySecure = function(event){
       event.preventDefault();
-      var form = event.target;
-      var submitBtn = document.getElementById('submitBtn');
-      var originalText = submitBtn.innerHTML;
 
       var type = document.getElementById('inq_type').value;
       var bracketEl = document.querySelector('input[name="bracket"]:checked');
@@ -1453,47 +2173,21 @@
       var notes = document.getElementById('inq_notes').value.trim();
       var ndaReq = document.getElementById('inq_nda').checked;
 
-      var payload = {
-        type: type,
-        bracket: bracket,
-        name: name,
-        email: email,
-        phone: phone,
-        country: country,
-        notes: notes || "N/A",
-        ndaRequested: ndaReq,
-        timestamp: new Date().toISOString()
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>A processar...</span>';
-
       var summaryText = "Nova Solicitação de Private Advisory (renatoleao.pt):\n" +
-                        "- Perfil / Objectivo: " + payload.type + "\n" +
-                        "- Volume / Valor: " + payload.bracket + "\n" +
-                        "- Nome: " + payload.name + "\n" +
-                        "- Email: " + payload.email + "\n" +
-                        "- Telefone: " + payload.phone + "\n" +
-                        "- País: " + payload.country + "\n" +
-                        "- Protocolo NDA: " + (payload.ndaRequested ? "Sim (Solicitado)" : "Não") + "\n" +
-                        "- Notas: " + payload.notes;
+                        "- Perfil / Objectivo: " + type + "\n" +
+                        "- Volume / Valor: " + bracket + "\n" +
+                        "- Nome: " + name + "\n" +
+                        "- Email: " + email + "\n" +
+                        "- Telefone: " + phone + "\n" +
+                        "- País: " + country + "\n" +
+                        "- Protocolo NDA: " + (ndaReq ? "Sim (Solicitado)" : "Não") + "\n" +
+                        "- Notas: " + (notes || "N/A");
 
       pendingWaUrl = "https://wa.me/351916306106?text=" + encodeURIComponent(summaryText);
 
-      try {
-        // Envio assíncrono para o endpoint corporativo da Vercel
-        var res = await fetch('/api/confidential-inquiry', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch(err) {
-        // Falha tolerante e silenciosa: o funil assegura o WhatsApp de contingência
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        document.getElementById('feedbackModal').classList.add('is-open');
-      }
+      // Abre directamente o WhatsApp e apresenta também o modal de confirmação caso o bloqueador de pop-ups actue
+      window.open(pendingWaUrl, '_blank', 'noopener,noreferrer');
+      document.getElementById('feedbackModal').classList.add('is-open');
     };
 
     window.proceedToChannel = function(){
